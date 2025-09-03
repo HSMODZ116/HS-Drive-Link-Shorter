@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HS Direct G Drive Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    h1 {
+      color: #38bdf8;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    input, button, textarea {
+      width: 100%;
+      max-width: 500px;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background-color: #1e293b;
+      color: white;
+    }
+    textarea {
+      background-color: #1e293b;
+      color: #22c55e;
+      resize: none;
+      height: 80px;
+    }
+    button {
+      background-color: #22d3ee;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #0ea5e9;
+    }
+    .copy-btn {
+      margin-top: 10px;
+      background-color: #16a34a;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🔗 HS Direct G Drive Generator</h1>
+
+  <input type="text" id="driveLink" placeholder="Paste your Google Drive share link here..." />
+
+  <button onclick="generateLink()">Generate Direct Links</button>
+
+  <textarea id="directLink" readonly placeholder="Google Drive Direct Link"></textarea>
+  <button class="copy-btn" onclick="copyToClipboard('directLink')">📋 Copy Direct Link</button>
+
+  <textarea id="usercontentLink" readonly placeholder="UserContent Direct Link (no open)"></textarea>
+  <button class="copy-btn" onclick="copyToClipboard('usercontentLink')">📋 Copy UserContent Link</button>
+
+  <script>
+    function generateLink() {
+      const input = document.getElementById("driveLink").value.trim();
+      const idMatch = input.match(/\/d\/(.+?)\/|id=([^&]+)/);
+      let fileId = "";
+      if (idMatch) {
+        fileId = idMatch[1] || idMatch[2];
+      }
+
+      if (fileId) {
+        const directLink = `https://drive.google.com/uc?export=download&id=${fileId}`;
+        const usercontentLink = `https://drive.usercontent.google.com/download?id=${fileId}&export=download&authuser=0`;
+
+        document.getElementById("directLink").value = directLink;
+        document.getElementById("usercontentLink").value = usercontentLink;
+      } else {
+        document.getElementById("directLink").value = "❌ Invalid Google Drive link!";
+        document.getElementById("usercontentLink").value = "";
+      }
+    }
+
+    function copyToClipboard(elementId) {
+      const link = document.getElementById(elementId);
+      link.select();
+      link.setSelectionRange(0, 99999);
+      document.execCommand("copy");
+      alert("✅ Link copied to clipboard!");
+    }
+  </script>
+
+</body>
+</html>
